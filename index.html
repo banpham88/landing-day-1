@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vệ Sinh PC Tại Nhà – Nhanh, Sạch, Uy Tín</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --orange:  #FF6B2B;
+      --orange2: #FF8C5A;
+      --peach:   #FFF3ED;
+      --dark:    #1A1A2E;
+      --gray:    #6B7280;
+      --line:    #F3F4F6;
+      --white:   #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 0 60px;
+      height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.15rem; color: var(--dark);
+      text-decoration: none;
+    }
+
+    .logo-box {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--orange);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--gray);
+      font-size: 0.9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+
+    .nav-btn {
+      background: var(--orange); color: #fff;
+      padding: 10px 22px; border-radius: 8px;
+      font-size: 0.88rem; font-weight: 700; text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,107,43,.35); }
+
+    /* ── HERO ── */
+    .hero-wrap {
+      min-height: 100vh;
+      padding: 120px 60px 80px;
+      display: flex; align-items: center;
+      max-width: 1180px; margin: 0 auto;
+      gap: 60px; position: relative;
+    }
+
+    .hero-left { flex: 1; max-width: 540px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--peach); color: var(--orange);
+      font-size: 0.8rem; font-weight: 700; letter-spacing: .4px;
+      padding: 6px 16px; border-radius: 999px;
+      margin-bottom: 26px;
+    }
+
+    .hero-left h1 {
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 800; line-height: 1.2;
+      margin-bottom: 18px;
+    }
+    .hero-left h1 span { color: var(--orange); }
+
+    .hero-left p {
+      color: var(--gray); font-size: 1rem;
+      max-width: 420px; margin-bottom: 36px;
+    }
+
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-fill {
+      display: inline-block;
+      background: var(--orange); color: #fff;
+      font-size: 0.92rem; font-weight: 700;
+      padding: 14px 30px; border-radius: 8px;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-fill:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,107,43,.38); }
+
+    .btn-ghost {
+      display: inline-block;
+      background: transparent; color: var(--dark);
+      font-size: 0.92rem; font-weight: 600;
+      padding: 13px 26px; border-radius: 8px;
+      border: 2px solid var(--line); text-decoration: none;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* hero right */
+    .hero-right {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+
+    .hero-card {
+      width: 100%; max-width: 460px; height: 380px;
+      background: var(--peach); border-radius: 28px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 7.5rem; position: relative; overflow: visible;
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute; width: 220px; height: 220px;
+      background: rgba(255,107,43,.09); border-radius: 50%;
+      top: -60px; right: -60px; pointer-events: none;
+    }
+
+    /* floating chips */
+    .chip {
+      position: absolute;
+      background: #fff; border-radius: 12px;
+      padding: 10px 16px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.1);
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; font-weight: 700; color: var(--dark);
+      white-space: nowrap;
+    }
+    .chip .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+    /* dot grid */
+    .dot-grid {
+      position: absolute; display: grid;
+      grid-template-columns: repeat(5, 1fr); gap: 7px;
+    }
+    .dot-grid span {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--orange); opacity: .25; display: block;
+    }
+
+    /* ── SHARED SECTION STYLES ── */
+    .section-label {
+      font-size: 0.78rem; letter-spacing: 1.8px;
+      text-transform: uppercase; color: var(--orange);
+      font-weight: 700; margin-bottom: 10px;
+    }
+
+    h2 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 800; line-height: 1.25; }
+    h2 span { color: var(--orange); }
+
+    .sub { color: var(--gray); font-size: 0.95rem; margin-top: 10px; }
+
+    /* ── PROBLEMS ── */
+    .problems { padding: 100px 60px; max-width: 1180px; margin: 0 auto; }
+
+    .problems-head { text-align: center; margin-bottom: 56px; }
+    .problems-head .sub { max-width: 480px; margin: 10px auto 0; }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .p-card {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 16px; padding: 26px 22px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.05);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .p-card:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,.09); }
+
+    .p-icon {
+      width: 50px; height: 50px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 14px;
+    }
+
+    .p-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .p-card p  { font-size: 0.875rem; color: var(--gray); line-height: 1.6; }
+
+    /* ── SOLUTION ── */
+    .solution { background: var(--peach); padding: 100px 60px; }
+
+    .solution-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; gap: 80px;
+    }
+
+    .sol-left {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+    }
+
+    .sol-illo {
+      width: 100%; max-width: 360px; height: 380px;
+      background: var(--white); border-radius: 24px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6.5rem;
+      box-shadow: 0 16px 50px rgba(255,107,43,.14);
+      position: relative;
+    }
+
+    .sol-right { flex: 1; }
+    .sol-right h2 { margin-bottom: 8px; }
+
+    .steps { display: flex; flex-direction: column; gap: 14px; margin: 28px 0 32px; }
+
+    .step {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: var(--white); border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    }
+
+    .snum {
+      flex-shrink: 0; width: 34px; height: 34px;
+      background: var(--orange); color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.88rem;
+    }
+
+    .step h4 { font-size: 0.93rem; font-weight: 700; margin-bottom: 3px; }
+    .step p  { font-size: 0.84rem; color: var(--gray); }
+
+    /* ── BENEFITS ── */
+    .benefits { padding: 100px 60px; max-width: 1180px; margin: 0 auto; }
+
+    .ben-inner { display: flex; align-items: center; gap: 80px; }
+
+    .ben-left { flex: 1; }
+    .ben-left h2 { margin-bottom: 8px; }
+
+    .ben-list { display: flex; flex-direction: column; gap: 12px; margin: 28px 0 34px; }
+
+    .ben-row {
+      display: flex; align-items: center; gap: 12px;
+      background: #F9FAFB; border-radius: 10px; padding: 14px 18px;
+    }
+
+    .ben-check {
+      flex-shrink: 0; width: 28px; height: 28px;
+      background: var(--peach); color: var(--orange);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.82rem;
+    }
+
+    .ben-row span { font-size: 0.9rem; font-weight: 600; }
+
+    .ben-right {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+    }
+
+    .ben-illo {
+      width: 100%; max-width: 400px; height: 380px;
+      background: var(--peach); border-radius: 24px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6.5rem; position: relative;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testi { background: #F9FAFB; padding: 100px 60px; }
+
+    .testi-inner { max-width: 1180px; margin: 0 auto; text-align: center; }
+    .testi-inner .sub { max-width: 440px; margin: 10px auto 0; }
+
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 22px; margin-top: 56px;
+    }
+
+    .t-card {
+      background: var(--white); border-radius: 16px;
+      padding: 28px 24px; text-align: left;
+      box-shadow: 0 4px 20px rgba(0,0,0,.05);
+    }
+
+    .stars { color: #FBBF24; font-size: 0.9rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .t-text { font-size: 0.88rem; color: var(--gray); font-style: italic; margin-bottom: 20px; line-height: 1.7; }
+
+    .t-author { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--peach); display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .a-name { font-size: 0.9rem; font-weight: 700; }
+    .a-role { font-size: 0.78rem; color: var(--gray); }
+
+    /* ── CTA BANNER ── */
+    .cta-banner { background: var(--orange); padding: 56px 60px; }
+
+    .cta-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+    }
+
+    .cta-inner h2 { color: #fff; font-size: clamp(1.3rem, 2.4vw, 1.9rem); }
+    .cta-inner p  { color: rgba(255,255,255,.75); font-size: 0.9rem; margin-top: 6px; }
+
+    .btn-white {
+      background: #fff; color: var(--orange);
+      font-size: 0.95rem; font-weight: 700;
+      padding: 14px 32px; border-radius: 8px;
+      text-decoration: none; white-space: nowrap;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.15); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--dark); padding: 64px 60px 28px; }
+
+    .footer-top {
+      max-width: 1180px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 48px; padding-bottom: 48px;
+      border-bottom: 1px solid #2D2D40;
+    }
+
+    .f-brand .logo { color: #fff; margin-bottom: 14px; }
+    .f-brand p { color: #9CA3AF; font-size: 0.875rem; line-height: 1.7; }
+
+    .f-col h4 { color: #fff; font-size: 0.92rem; font-weight: 700; margin-bottom: 16px; }
+    .f-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .f-col ul a { color: #9CA3AF; text-decoration: none; font-size: 0.875rem; transition: color .2s; }
+    .f-col ul a:hover { color: var(--orange); }
+
+    .footer-bottom {
+      max-width: 1180px; margin: 28px auto 0;
+      text-align: center; color: #4B5563; font-size: 0.82rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+
+      .hero-wrap { flex-direction: column; padding: 100px 24px 60px; text-align: center; }
+      .hero-left p { margin-left: auto; margin-right: auto; }
+      .hero-btns { justify-content: center; }
+      .hero-right { width: 100%; }
+
+      .problems { padding: 72px 24px; }
+      .card-grid { grid-template-columns: 1fr 1fr; }
+
+      .solution { padding: 72px 24px; }
+      .solution-inner { flex-direction: column; gap: 40px; }
+      .sol-right h2 { text-align: center; }
+      .sol-right .sub { text-align: center; }
+
+      .benefits { padding: 72px 24px; }
+      .ben-inner { flex-direction: column-reverse; gap: 40px; }
+      .ben-left h2, .ben-left .sub { text-align: center; }
+
+      .testi { padding: 72px 24px; }
+      .testi-grid { grid-template-columns: 1fr; }
+
+      .cta-banner { padding: 48px 24px; }
+      .cta-inner { flex-direction: column; text-align: center; }
+
+      footer { padding: 48px 24px 24px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+
+    @media (max-width: 580px) {
+      .card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-box">💻</div>
+    CleanPC
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Trang chủ</a></li>
+    <li><a href="#van-de">Vấn đề</a></li>
+    <li><a href="#giai-phap">Giải pháp</a></li>
+    <li><a href="#loi-ich">Lợi ích</a></li>
+    <li><a href="#lien-he">Liên hệ</a></li>
+  </ul>
+  <a href="tel:0909000000" class="nav-btn">Đặt lịch ngay</a>
+</nav>
+
+
+<!-- ══ HERO ══ -->
+<div class="hero-wrap">
+
+  <!-- decorative dots -->
+  <div class="dot-grid" style="top:160px; left:0;">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="hero-left">
+    <div class="badge">🔥 Dịch vụ tại nhà – Toàn quốc</div>
+    <h1>PC của bạn đang <span>chậm, nóng, ồn</span>?<br>Chúng tôi vệ sinh tận nơi.</h1>
+    <p>Kỹ thuật viên đến tận nhà, vệ sinh toàn bộ bụi bẩn, thay keo tản nhiệt và trả máy ngay trong ngày. Miễn phí kiểm tra.</p>
+    <div class="hero-btns">
+      <a href="#lien-he" class="btn-fill">Đặt lịch vệ sinh ngay</a>
+      <a href="#giai-phap" class="btn-ghost">Xem quy trình</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      🖥️
+      <div class="chip" style="bottom:-18px; left:-18px;">
+        <div class="dot" style="background:#22C55E;"></div>
+        Máy mát hơn 20°C
+      </div>
+      <div class="chip" style="top:-18px; right:-18px;">
+        <div class="dot" style="background:var(--orange);"></div>
+        Xong trong 60 phút
+      </div>
+    </div>
+  </div>
+
+  <!-- decorative dots right -->
+  <div class="dot-grid" style="bottom:80px; right:0;">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+
+<!-- ══ PROBLEMS ══ -->
+<div id="van-de" class="problems">
+  <div class="problems-head">
+    <div class="section-label">Vấn đề thường gặp</div>
+    <h2>Bạn có đang gặp <span>những điều này</span> không?</h2>
+    <p class="sub">Bụi bẩn tích tụ bên trong máy tính là thủ phạm thầm lặng phá hủy hiệu năng và tuổi thọ máy của bạn.</p>
+  </div>
+  <div class="card-grid">
+    <div class="p-card">
+      <div class="p-icon" style="background:#FFF3ED;">🌡️</div>
+      <h3>Máy nóng bất thường</h3>
+      <p>CPU và GPU quá nhiệt do bụi bít kín tản nhiệt, gây giật lag và tắt đột ngột giữa chừng.</p>
+    </div>
+    <div class="p-card">
+      <div class="p-icon" style="background:#EFF6FF;">🐌</div>
+      <h3>Máy chạy ngày càng chậm</h3>
+      <p>Hiệu năng sụt giảm rõ rệt, mở ứng dụng lâu, game giảm FPS nghiêm trọng.</p>
+    </div>
+    <div class="p-card">
+      <div class="p-icon" style="background:#F0FDF4;">🔊</div>
+      <h3>Quạt kêu to, ồn ào</h3>
+      <p>Bụi làm quạt mất cân bằng, quay tốc độ tối đa liên tục, gây tiếng ồn rất khó chịu.</p>
+    </div>
+    <div class="p-card">
+      <div class="p-icon" style="background:#FDF4FF;">💸</div>
+      <h3>Sợ mang ra tiệm mất đồ</h3>
+      <p>Lo bị thay linh kiện không cần thiết hoặc mất dữ liệu khi gửi máy bên ngoài.</p>
+    </div>
+    <div class="p-card">
+      <div class="p-icon" style="background:#FFFBEB;">🕒</div>
+      <h3>Không có thời gian di chuyển</h3>
+      <p>Bận rộn công việc, không muốn tốn thời gian chở máy đến tiệm rồi ngồi chờ.</p>
+    </div>
+    <div class="p-card">
+      <div class="p-icon" style="background:#FFF1F2;">😰</div>
+      <h3>Không biết máy hỏng đến đâu</h3>
+      <p>Không có chuyên môn tự kiểm tra, lo ngại làm sai khiến máy hỏng nặng hơn.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ SOLUTION ══ -->
+<div id="giai-phap" class="solution">
+  <div class="solution-inner">
+    <div class="sol-left">
+      <div class="sol-illo">🧑‍🔧</div>
+    </div>
+    <div class="sol-right">
+      <div class="section-label">Giải pháp của chúng tôi</div>
+      <h2>Quy trình <span>đơn giản!</span></h2>
+      <p class="sub">Kỹ thuật viên mang đủ dụng cụ đến tận nhà bạn — bạn không cần làm gì cả.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="snum">1</div>
+          <div>
+            <h4>Đặt lịch trong 30 giây</h4>
+            <p>Liên hệ qua Zalo hoặc gọi điện, chọn khung giờ phù hợp. Xác nhận ngay lập tức.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="snum">2</div>
+          <div>
+            <h4>Kỹ thuật viên đến đúng giờ, kiểm tra miễn phí</h4>
+            <p>Chụp ảnh tình trạng thực tế và báo giá rõ ràng trước khi thực hiện.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="snum">3</div>
+          <div>
+            <h4>Vệ sinh toàn diện, thay keo tản nhiệt</h4>
+            <p>Dụng cụ chuyên nghiệp, dung dịch vệ sinh an toàn cho mọi linh kiện.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="snum">4</div>
+          <div>
+            <h4>Test máy và bàn giao tại chỗ</h4>
+            <p>Kiểm tra nhiệt độ và hiệu năng ngay trước mặt bạn. Máy mát hơn, nhanh hơn.</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="#lien-he" class="btn-fill">Đặt lịch ngay</a>
+        <a href="#loi-ich" class="btn-ghost">Tìm hiểu thêm</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ BENEFITS ══ -->
+<div id="loi-ich" class="benefits">
+  <div class="ben-inner">
+    <div class="ben-left">
+      <div class="section-label">Tại sao chọn chúng tôi</div>
+      <h2>Lợi ích <span>dành cho bạn</span></h2>
+      <p class="sub">Mỗi ca vệ sinh là một cam kết chất lượng. Chúng tôi tin vào sự minh bạch và chuyên nghiệp.</p>
+      <div class="ben-list">
+        <div class="ben-row">
+          <div class="ben-check">✓</div>
+          <span>Tiết kiệm thời gian – kỹ thuật viên đến tận nhà bạn</span>
+        </div>
+        <div class="ben-row">
+          <div class="ben-check">✓</div>
+          <span>Hoàn toàn minh bạch – làm ngay trước mặt bạn</span>
+        </div>
+        <div class="ben-row">
+          <div class="ben-check">✓</div>
+          <span>Máy mát hơn tới 15–20°C sau khi vệ sinh</span>
+        </div>
+        <div class="ben-row">
+          <div class="ben-check">✓</div>
+          <span>Giá cố định, báo trước – tuyệt đối không phát sinh</span>
+        </div>
+        <div class="ben-row">
+          <div class="ben-check">✓</div>
+          <span>Bảo hành dịch vụ 30 ngày sau khi hoàn thành</span>
+        </div>
+        <div class="ben-row">
+          <div class="ben-check">✓</div>
+          <span>Kinh nghiệm xử lý cả Desktop lẫn Laptop mọi hãng</span>
+        </div>
+      </div>
+      <a href="#lien-he" class="btn-fill">Đặt lịch vệ sinh ngay</a>
+    </div>
+    <div class="ben-right">
+      <div class="ben-illo">
+        🛠️
+        <div class="chip" style="bottom:-18px; right:-18px;">
+          <div class="dot" style="background:#22C55E;"></div>
+          Bảo hành 30 ngày
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ TESTIMONIALS ══ -->
+<div class="testi">
+  <div class="testi-inner">
+    <div class="section-label">Khách hàng nói gì</div>
+    <h2>Họ đã <span>tin tưởng</span> chúng tôi</h2>
+    <p class="sub">Hơn 200 khách hàng đã sử dụng dịch vụ và hài lòng với kết quả.</p>
+    <div class="testi-grid">
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p class="t-text">"Máy mình giảm từ 95°C xuống còn 72°C sau khi vệ sinh. Kỹ thuật viên làm rất cẩn thận, giải thích từng bước. Sẽ tiếp tục dùng dịch vụ!"</p>
+        <div class="t-author">
+          <div class="avatar">👨</div>
+          <div>
+            <div class="a-name">Anh Minh Tuấn</div>
+            <div class="a-role">Lập trình viên – Hà Nội</div>
+          </div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p class="t-text">"Laptop mình ồn kinh khủng, tiệm ngoài báo giá cắt cổ. Gọi bạn này đến nhà, xong trong 45 phút, máy êm hơn hẳn. Giá hợp lý lắm!"</p>
+        <div class="t-author">
+          <div class="avatar">👩</div>
+          <div>
+            <div class="a-name">Chị Thu Hằng</div>
+            <div class="a-role">Kế toán – TP.HCM</div>
+          </div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p class="t-text">"Rất tin tưởng vì làm ngay trước mắt mình, không lo mất đồ hay thay linh kiện. Game chạy mượt hơn rõ rệt, FPS tăng đáng kể!"</p>
+        <div class="t-author">
+          <div class="avatar">🧑</div>
+          <div>
+            <div class="a-name">Bạn Quốc Huy</div>
+            <div class="a-role">Sinh viên – Đà Nẵng</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ CTA BANNER ══ -->
+<div id="lien-he" class="cta-banner">
+  <div class="cta-inner">
+    <div>
+      <h2>Sẵn sàng để PC của bạn hoạt động như mới?</h2>
+      <p>Miễn phí kiểm tra – Báo giá trước khi làm – Có mặt trong 2 giờ</p>
+    </div>
+    <a href="tel:0909000000" class="btn-white">📞 Liên hệ ngay: 0909 000 000</a>
+  </div>
+</div>
+
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="f-brand">
+      <a href="#" class="logo" style="color:#fff;">
+        <div class="logo-box">💻</div>
+        CleanPC
+      </a>
+      <p>Dịch vụ vệ sinh PC tại nhà uy tín, chuyên nghiệp.<br>Phục vụ 8:00–20:00, Thứ 2 đến Chủ nhật.</p>
+    </div>
+    <div class="f-col">
+      <h4>Dịch vụ</h4>
+      <ul>
+        <li><a href="#">Vệ sinh Desktop</a></li>
+        <li><a href="#">Vệ sinh Laptop</a></li>
+        <li><a href="#">Thay keo tản nhiệt</a></li>
+        <li><a href="#">Kiểm tra tổng thể</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Thông tin</h4>
+      <ul>
+        <li><a href="#">Về chúng tôi</a></li>
+        <li><a href="#">Quy trình làm việc</a></li>
+        <li><a href="#">Bảng giá dịch vụ</a></li>
+        <li><a href="#">Blog kiến thức</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Liên hệ</h4>
+      <ul>
+        <li><a href="tel:0909000000">📞 0909 000 000</a></li>
+        <li><a href="#">💬 Nhắn Zalo</a></li>
+        <li><a href="#">📘 Facebook</a></li>
+        <li><a href="#">✉️ Email hỗ trợ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 CleanPC – Dịch vụ Vệ Sinh PC Tại Nhà · Thiết kế bởi Ban Phạm
+  </div>
+</footer>
+
+</body>
+</html>
